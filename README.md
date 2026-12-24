@@ -2,6 +2,8 @@
 
 A system that forecasts which BIXI bike-share stations will run empty or full, then plans truck routes to fix it.
 
+**Demo:** [console](https://bixi-rebalancing-planner.pages.dev) · [API documentation](https://bixi-rebalancing-api.vercel.app/docs)
+
 **Status:** skeleton. The plan shown is made up; the real solver comes in the next step.
 
 ## Run the project
@@ -32,6 +34,15 @@ The console opens at http://localhost:5173 and the API documentation at http://l
 cd service && uv run pytest
 cd console && npm test
 ```
+
+## Settings
+
+These two addresses are not secret and are written without a trailing slash.
+
+| Variable | Where | Purpose |
+|---|---|---|
+| `ALLOWED_ORIGIN` | Service | Address of the console allowed to call the API (`http://localhost:5173` by default) |
+| `VITE_API_BASE_URL` | Console | Address of the API, required to build the online version |
 
 ## Structure
 
