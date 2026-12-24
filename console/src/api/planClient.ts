@@ -1,0 +1,16 @@
+// Demande un plan au service.
+import type { RebalancingPlan } from "./planTypes";
+
+export async function requestPlan(
+  apiBaseUrl: string,
+  signal?: AbortSignal,
+): Promise<RebalancingPlan> {
+  const response = await fetch(`${apiBaseUrl}/api/v1/plans`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ scenario: "live" }),
+    signal,
+  });
+  if (!response.ok) throw new Error(`Réponse ${response.status} du service`);
+  return response.json();
+}
