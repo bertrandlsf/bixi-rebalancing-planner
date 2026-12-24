@@ -1,0 +1,34 @@
+# Dépendances et outils du service BIXI (API REST et MCP).
+[project]
+name = "bixi-rebalancing-service"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi>=0.168,<0.169",
+    "fastmcp>=4.2,<5",
+    "pydantic>=2.14,<3",
+    "pydantic-settings>=2.16,<3",
+    "uvicorn>=0.58,<0.59",
+]
+
+[dependency-groups]
+dev = ["httpx>=0.28,<1", "pytest>=9.2,<10", "ruff>=0.17,<0.18"]
+
+[tool.uv]
+package = false
+
+[tool.vercel]
+entrypoint = "main:app"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "N"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101"]
