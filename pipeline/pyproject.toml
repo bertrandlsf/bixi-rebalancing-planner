@@ -1,0 +1,18 @@
+# Dépendances et outils du pipeline de données, exécuté sur l'ordinateur seulement.
+[project]
+name = "bixi-pipeline"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = []
+
+[dependency-groups]
+dev = ["ruff>=0.17,<0.18"]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "N"]
