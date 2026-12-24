@@ -1,0 +1,14 @@
+# Generated files, raw data and local settings, never published.
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+node_modules/
+dist/
+data/
+.env
+.env.*
+!.env.example
+.idea/
+.vercel/
+.DS_Store
