@@ -1,7 +1,7 @@
 """Checks how many bikes a station must receive or give."""
 
 from domain.models import Station, StopAction
-from domain.needs import compute_station_need, compute_station_needs
+from domain.needs import compute_station_need, compute_station_needs, select_largest_needs
 
 
 def create_station(bike_count: int) -> Station:
@@ -62,3 +62,12 @@ def test_only_stations_with_a_need_are_kept():
     assert len(needs) == 2
     assert needs[0].action == StopAction.DROPOFF
     assert needs[1].action == StopAction.PICKUP
+
+
+def test_largest_needs_come_first():
+    stations = [create_station(3), create_station(0), create_station(2)]
+    needs = compute_station_needs(stations)
+    selected_needs = select_largest_needs(needs, max_stations=2)
+    assert len(selected_needs) == 2
+    assert selected_needs[0].bike_count == 7
+    assert selected_needs[1].bike_count == 5

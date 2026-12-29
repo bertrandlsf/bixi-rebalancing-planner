@@ -34,3 +34,12 @@ def compute_station_needs(stations: Sequence[Station]) -> list[StationNeed]:
         if need is not None:
             needs.append(need)
     return needs
+
+
+def get_need_size(need: StationNeed) -> int:
+    return need.bike_count
+
+
+def select_largest_needs(needs: Sequence[StationNeed], max_stations: int) -> list[StationNeed]:
+    largest_first = sorted(needs, key=get_need_size, reverse=True)
+    return largest_first[:max_stations]

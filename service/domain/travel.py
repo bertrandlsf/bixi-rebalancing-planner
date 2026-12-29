@@ -1,16 +1,16 @@
-"""Estimates the distance and duration of a trip between two stations."""
+"""Estimates the distance and duration of a trip between two places."""
 
 from collections.abc import Sequence
 from math import asin, cos, radians, sin, sqrt
 
-from domain.models import Station
+from domain.models import Place
 
 EARTH_RADIUS_KM = 6371
 DETOUR_FACTOR = 1.4
 AVERAGE_SPEED_KMH = 25
 
 
-def compute_distance_km(start: Station, end: Station) -> float:
+def compute_distance_km(start: Place, end: Place) -> float:
     start_latitude = radians(start.latitude)
     end_latitude = radians(end.latitude)
     latitude_gap = end_latitude - start_latitude
@@ -28,11 +28,11 @@ def compute_travel_minutes(distance_km: float) -> float:
     return distance_km / AVERAGE_SPEED_KMH * 60
 
 
-def build_travel_matrix(stations: Sequence[Station]) -> list[list[float]]:
+def build_travel_matrix(places: Sequence[Place]) -> list[list[float]]:
     matrix = []
-    for start in stations:
+    for start in places:
         row = []
-        for end in stations:
+        for end in places:
             distance_km = compute_distance_km(start, end)
             row.append(compute_travel_minutes(distance_km))
         matrix.append(row)

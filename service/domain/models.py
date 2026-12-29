@@ -19,6 +19,15 @@ class Station:
 
 
 @dataclass(frozen=True)
+class Depot:
+    latitude: float
+    longitude: float
+
+
+type Place = Station | Depot
+
+
+@dataclass(frozen=True)
 class StationNeed:
     station: Station
     action: StopAction
