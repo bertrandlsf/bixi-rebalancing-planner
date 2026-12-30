@@ -1,5 +1,7 @@
 # BIXI Rebalancing Planner
 
+[Lire en français](README.fr.md)
+
 A system that forecasts which BIXI bike-share stations will run empty or full, then plans truck routes to fix it.
 
 **Demo:** [console](https://bixi-rebalancing-planner.pages.dev) · [API documentation](https://bixi-rebalancing-api.vercel.app/docs)
