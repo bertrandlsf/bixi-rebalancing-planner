@@ -17,7 +17,7 @@ async def answer_invalid_request(_request: Request, error: RequestValidationErro
 
 
 async def answer_unexpected_error(_request: Request, error: Exception) -> JSONResponse:
-    logger.error("Erreur inattendue", exc_info=error)
+    logger.error("Unexpected error", exc_info=error)
     return JSONResponse({"message": UNEXPECTED_ERROR}, status_code=500)
 
 

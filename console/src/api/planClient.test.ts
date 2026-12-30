@@ -4,7 +4,7 @@ import { requestPlan } from "./planClient";
 
 afterEach(() => vi.unstubAllGlobals());
 
-test("demande le plan à la bonne adresse", async () => {
+test("requests the plan from the right address", async () => {
   const fetchPlan = vi.fn().mockResolvedValue(Response.json({ routes: [] }));
   vi.stubGlobal("fetch", fetchPlan);
 
@@ -12,7 +12,7 @@ test("demande le plan à la bonne adresse", async () => {
   expect(fetchPlan.mock.calls[0]?.[0]).toBe("https://api.example/api/v1/plans");
 });
 
-test("signale une réponse en erreur", async () => {
+test("reports an error response", async () => {
   vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(null, { status: 500 })));
 
   await expect(requestPlan("https://api.example")).rejects.toThrow("500");
