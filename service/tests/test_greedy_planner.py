@@ -1,6 +1,11 @@
 """Checks the choices of the greedy planner."""
 
-from domain.greedy_planner import can_serve_need, find_allowed_positions, find_nearest_position
+from domain.greedy_planner import (
+    build_visit_order,
+    can_serve_need,
+    find_allowed_positions,
+    find_nearest_position,
+)
 from domain.models import Station, StationNeed, StopAction
 
 TRUCK_CAPACITY = 20
@@ -55,3 +60,20 @@ def test_empty_truck_can_only_pick_up():
 
 def test_visited_station_is_not_allowed_again():
     assert find_allowed_positions(create_three_needs(), {1}, 7, TRUCK_CAPACITY) == [2, 3]
+
+
+TRAVEL_MATRIX = [
+    [0, 6, 2, 9],
+    [6, 0, 5, 3],
+    [2, 5, 0, 4],
+    [9, 3, 4, 0],
+]
+
+
+def test_truck_goes_to_the_nearest_useful_station():
+    assert build_visit_order(create_three_needs(), TRAVEL_MATRIX, 0, TRUCK_CAPACITY) == [1, 3, 2]
+
+
+def test_truck_stays_when_it_cannot_help():
+    needs = [create_need(StopAction.DROPOFF, 5)]
+    assert build_visit_order(needs, [[0, 6], [6, 0]], 0, TRUCK_CAPACITY) == []

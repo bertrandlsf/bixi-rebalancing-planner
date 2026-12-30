@@ -30,3 +30,31 @@ def find_allowed_positions(
         if position not in visited_positions and can_serve_need(need, load, truck_capacity):
             allowed_positions.append(position)
     return allowed_positions
+
+
+def compute_load_after(need: StationNeed, load: int) -> int:
+    if need.action == StopAction.PICKUP:
+        return load + need.bike_count
+
+    return load - need.bike_count
+
+
+def build_visit_order(
+    needs: Sequence[StationNeed],
+    travel_matrix: Sequence[Sequence[float]],
+    load: int,
+    truck_capacity: int,
+) -> list[int]:
+    visit_order = []
+    current_position = 0
+    while True:
+        # 1. Choose: the nearest station the truck can help
+        allowed_positions = find_allowed_positions(needs, set(visit_order), load, truck_capacity)
+        nearest_position = find_nearest_position(travel_matrix[current_position], allowed_positions)
+        if nearest_position is None:
+            return visit_order
+
+        # 2. Move: the truck changes place and load
+        visit_order.append(nearest_position)
+        current_position = nearest_position
+        load = compute_load_after(needs[nearest_position - 1], load)
