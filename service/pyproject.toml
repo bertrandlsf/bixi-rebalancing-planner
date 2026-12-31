@@ -4,7 +4,7 @@ name = "bixi-rebalancing-service"
 version = "0.1.0"
 requires-python = ">=3.12,<3.13"
 dependencies = [
-    "fastapi>=0.168,<0.169",
+    "fastapi>=0.169.1,<0.170",
     "fastmcp>=4.2,<5",
     "pydantic>=2.14,<3",
     "pydantic-settings>=2.16,<3",
