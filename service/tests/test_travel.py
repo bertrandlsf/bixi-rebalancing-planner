@@ -2,8 +2,15 @@
 
 import pytest
 
-from domain.models import Depot, Station
-from domain.travel import build_travel_matrix, compute_distance_km, compute_travel_minutes
+from domain.models import Depot, Station, StationNeed, StopAction
+from domain.travel import (
+    build_travel_matrix,
+    compute_arrival_minutes,
+    compute_distance_km,
+    compute_route_minutes,
+    compute_stop_minutes,
+    compute_travel_minutes,
+)
 
 
 def create_station_at(latitude: float, longitude: float) -> Station:
@@ -52,3 +59,36 @@ def test_matrix_can_start_with_the_depot():
     assert matrix[0][1] == pytest.approx(7.5, abs=0.1)
     # From the first to the second station
     assert matrix[1][2] == pytest.approx(3.7, abs=0.1)
+
+
+def test_stop_takes_longer_with_more_bikes():
+    station = create_station_at(45.50, -73.57)
+    assert compute_stop_minutes(StationNeed(station, StopAction.PICKUP, 7)) == 10
+    assert compute_stop_minutes(StationNeed(station, StopAction.DROPOFF, 5)) == 8
+
+
+def test_clock_counts_driving_and_stops():
+    station = create_station_at(45.50, -73.57)
+    needs = [
+        StationNeed(station, StopAction.PICKUP, 7),
+        StationNeed(station, StopAction.DROPOFF, 5),
+        StationNeed(station, StopAction.PICKUP, 4),
+    ]
+    travel_matrix = [
+        [0, 6, 2, 9],
+        [6, 0, 5, 3],
+        [2, 5, 0, 4],
+        [9, 3, 4, 0],
+    ]
+    assert compute_arrival_minutes([1, 3, 2], needs, travel_matrix) == [6, 19, 30]
+
+
+def test_route_includes_the_return_to_the_depot():
+    station = create_station_at(45.50, -73.57)
+    needs = [StationNeed(station, StopAction.PICKUP, 7)]
+    travel_matrix = [[0, 6], [5, 0]]
+    assert compute_route_minutes([1], needs, travel_matrix) == 21
+
+
+def test_route_without_stops_takes_no_time():
+    assert compute_route_minutes([], [], [[0]]) == 0

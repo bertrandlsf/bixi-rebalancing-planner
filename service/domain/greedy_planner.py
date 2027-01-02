@@ -3,6 +3,7 @@
 from collections.abc import Sequence
 
 from domain.models import StationNeed, StopAction
+from domain.travel import compute_route_minutes
 
 
 def can_serve_need(need: StationNeed, load: int, truck_capacity: int) -> bool:
@@ -39,18 +40,38 @@ def compute_load_after(need: StationNeed, load: int) -> int:
     return load - need.bike_count
 
 
+def find_positions_on_time(
+    allowed_positions: Sequence[int],
+    visit_order: list[int],
+    needs: Sequence[StationNeed],
+    travel_matrix: Sequence[Sequence[float]],
+    shift_minutes: int,
+) -> list[int]:
+    positions_on_time = []
+    for position in allowed_positions:
+        possible_route = visit_order + [position]
+        route_minutes = compute_route_minutes(possible_route, needs, travel_matrix)
+        if route_minutes <= shift_minutes:
+            positions_on_time.append(position)
+    return positions_on_time
+
+
 def build_visit_order(
     needs: Sequence[StationNeed],
     travel_matrix: Sequence[Sequence[float]],
     load: int,
     truck_capacity: int,
+    shift_minutes: int,
 ) -> list[int]:
     visit_order = []
     current_position = 0
     while True:
-        # 1. Choose: the nearest station the truck can help
+        # 1. Choose: the nearest station the truck can help and still be back on time
         allowed_positions = find_allowed_positions(needs, set(visit_order), load, truck_capacity)
-        nearest_position = find_nearest_position(travel_matrix[current_position], allowed_positions)
+        positions_on_time = find_positions_on_time(
+            allowed_positions, visit_order, needs, travel_matrix, shift_minutes
+        )
+        nearest_position = find_nearest_position(travel_matrix[current_position], positions_on_time)
         if nearest_position is None:
             return visit_order
 

@@ -70,10 +70,18 @@ TRAVEL_MATRIX = [
 ]
 
 
+def build_test_route(needs: list[StationNeed], shift_minutes: int) -> list[int]:
+    return build_visit_order(needs, TRAVEL_MATRIX, 0, TRUCK_CAPACITY, shift_minutes)
+
+
 def test_truck_goes_to_the_nearest_useful_station():
-    assert build_visit_order(create_three_needs(), TRAVEL_MATRIX, 0, TRUCK_CAPACITY) == [1, 3, 2]
+    assert build_test_route(create_three_needs(), 120) == [1, 3, 2]
 
 
 def test_truck_stays_when_it_cannot_help():
-    needs = [create_need(StopAction.DROPOFF, 5)]
-    assert build_visit_order(needs, [[0, 6], [6, 0]], 0, TRUCK_CAPACITY) == []
+    assert build_test_route([create_need(StopAction.DROPOFF, 5)], 120) == []
+
+
+def test_truck_is_back_before_the_shift_ends():
+    assert build_test_route(create_three_needs(), 40) == [1, 3, 2]
+    assert build_test_route(create_three_needs(), 39) == [1, 3]
