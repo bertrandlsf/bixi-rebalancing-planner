@@ -1,0 +1,20 @@
+digraph {
+  graph [rankdir=LR, newrank=true, fontname="Arial", bgcolor="white", pad=0.3, nodesep=0.45, ranksep=0.65];
+  node  [shape=box, style="rounded,filled", fontname="Arial", fontsize=13, fontcolor="#1a1a1a", penwidth=2, margin="0.18,0.12"];
+  edge  [color="#595959", fontname="Arial", fontcolor="#1a1a1a", fontsize=11];
+
+  visitor   [label=<<B>console/</B><BR/>web page>, fillcolor="#eeeeee", color="#c8c8c8"];
+  assistant [label=<<B>AI assistant</B><BR/>MCP client>, fillcolor="#eeeeee", color="#c8c8c8"];
+  subgraph cluster_service {
+    label=<<B>service/</B>>; style="rounded"; color="#595959"; fontsize=13;
+    api         [label=<<B>api/</B><BR/>REST>, fillcolor="#cde5e1", color="#59a89c"];
+    mcp_tools   [label=<<B>mcp_tools/</B><BR/>read-only tool>, fillcolor="#cde5e1", color="#59a89c"];
+    application [label=<<B>application/</B><BR/>limits, one way in>, fillcolor="#d8c8df", color="#7e4794"];
+    domain      [label=<<B>domain/</B><BR/>needs, travel, routes>, fillcolor="#cde5e1", color="#59a89c"];
+    adapters    [label=<<B>adapters/</B><BR/>station data>, fillcolor="#b6d9e3", color="#0b81a2"];
+  }
+  visitor -> api [label="/api/v1"];
+  assistant -> mcp_tools [label="/mcp"];
+  api -> application; mcp_tools -> application;
+  application -> domain; application -> adapters;
+}
