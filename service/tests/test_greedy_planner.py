@@ -2,6 +2,7 @@
 
 from domain.greedy_planner import (
     build_visit_order,
+    build_visit_orders,
     can_serve_need,
     find_allowed_positions,
     find_nearest_position,
@@ -71,7 +72,7 @@ TRAVEL_MATRIX = [
 
 
 def build_test_route(needs: list[StationNeed], shift_minutes: int) -> list[int]:
-    return build_visit_order(needs, TRAVEL_MATRIX, 0, TRUCK_CAPACITY, shift_minutes)
+    return build_visit_order(needs, TRAVEL_MATRIX, set(), 0, TRUCK_CAPACITY, shift_minutes)
 
 
 def test_truck_goes_to_the_nearest_useful_station():
@@ -85,3 +86,13 @@ def test_truck_stays_when_it_cannot_help():
 def test_truck_is_back_before_the_shift_ends():
     assert build_test_route(create_three_needs(), 40) == [1, 3, 2]
     assert build_test_route(create_three_needs(), 39) == [1, 3]
+
+
+def test_second_truck_serves_what_the_first_one_left():
+    needs = [
+        create_need(StopAction.PICKUP, 7),
+        create_need(StopAction.PICKUP, 5),
+        create_need(StopAction.PICKUP, 4),
+    ]
+    assert build_visit_orders(needs, TRAVEL_MATRIX, 1, 0, TRUCK_CAPACITY, 30) == [[2, 3]]
+    assert build_visit_orders(needs, TRAVEL_MATRIX, 2, 0, TRUCK_CAPACITY, 30) == [[2, 3], [1]]
