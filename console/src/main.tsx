@@ -6,7 +6,7 @@ import "./styles.css";
 import { App } from "./App";
 
 const rootElement = document.getElementById("root");
-if (!rootElement) throw new Error("Élément #root introuvable");
+if (!rootElement) throw new Error("Element #root not found");
 
 createRoot(rootElement).render(
   <StrictMode>

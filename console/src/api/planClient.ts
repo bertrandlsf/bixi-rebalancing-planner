@@ -11,6 +11,6 @@ export async function requestPlan(
     body: JSON.stringify({ scenario: "live" }),
     signal,
   });
-  if (!response.ok) throw new Error(`Réponse ${response.status} du service`);
+  if (!response.ok) throw new Error(`Service responded with ${response.status}`);
   return response.json();
 }

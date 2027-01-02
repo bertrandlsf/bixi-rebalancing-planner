@@ -49,7 +49,7 @@ def test_out_of_bounds_value_is_refused_in_french(client, field, value):
 
 def test_only_console_origin_is_allowed(client):
     allowed = client.get("/api/v1/health", headers={"Origin": CONSOLE_ORIGIN})
-    refused = client.get("/api/v1/health", headers={"Origin": "https://autre.example"})
+    refused = client.get("/api/v1/health", headers={"Origin": "https://other.example"})
     assert allowed.headers["access-control-allow-origin"] == CONSOLE_ORIGIN
     assert "access-control-allow-origin" not in refused.headers
 

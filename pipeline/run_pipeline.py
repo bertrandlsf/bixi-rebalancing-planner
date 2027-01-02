@@ -13,7 +13,7 @@ PIPELINE_STEPS = (
 
 def run_pipeline() -> None:
     for step_name in PIPELINE_STEPS:
-        print(f"{step_name} : à venir")
+        print(f"{step_name}: coming soon")
 
 
 if __name__ == "__main__":

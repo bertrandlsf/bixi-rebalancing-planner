@@ -6,7 +6,7 @@ export default defineConfig(({ command, mode }) => {
   const settings = loadEnv(mode, ".");
   // Without this address, the page would be published but unable to reach the API.
   if (command === "build" && !settings.VITE_API_BASE_URL) {
-    throw new Error("VITE_API_BASE_URL est absente : ajoutez l'adresse de l'API aux variables.");
+    throw new Error("VITE_API_BASE_URL is missing: add the API address to the variables.");
   }
   return { plugins: [react()] };
 });
